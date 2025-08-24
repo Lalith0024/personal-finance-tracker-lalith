@@ -1,0 +1,106 @@
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-24);
+    margin-bottom: var(--space-32);
+}
+
+.net-worth-card {
+    background: var(--color-bg-1);
+}
+
+.assets-card {
+    background: var(--color-bg-3);
+}
+
+.liabilities-card {
+    background: var(--color-bg-4);
+}
+
+.metric-value {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin: var(--space-8) 0;
+}
+
+.metric-change {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.metric-change.positive {
+    color: var(--color-success);
+}
+
+.metric-change.negative {
+    color: var(--color-error);
+}
+
+.dashboard-widgets {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-24);
+    margin-top: var(--space-24);
+}
+
+.quick-actions {
+    display: flex;
+    flex-direction: column;
+    /* grid-template-columns: 1fr; */
+    gap: var(--space-8);
+}
+
+.action-btn {
+    background: var(--color-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    padding: var(--space-16);
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-standard);
+    text-align: left;
+}
+
+#recent-transactions-list .transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-12);
+    border-bottom: 1px solid var(--color-border);
+    border-radius: var(--radius-base);
+    margin-bottom: var(--space-8);
+    background: var(--color-background);
+    transition: all var(--duration-fast) var(--ease-standard);
+}
+
+#recent-transactions-list .transaction-item:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+#recent-transactions-list .transaction-info h4 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+}
+
+#recent-transactions-list .transaction-info p {
+    margin: var(--space-4) 0 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+#recent-transactions-list .transaction-amount {
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-base);
+}
+
+#recent-transactions-list .transaction-amount.income {
+    color: var(--color-success);
+}
+
+#recent-transactions-list .transaction-amount.expense {
+    color: var(--color-error);
+}

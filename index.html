@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <!-- Authentication Screen -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Personal Finance Tracker</h2>
+                <p>Welcome back, Aditya!</p>
+            </div>
+            <div class="pin-container">
+                <h3>Enter your PIN</h3>
+                <div class="pin-input">
+                    <div id="dot1" class="pin-dot"></div>
+                    <div id="dot2" class="pin-dot"></div>
+                    <div id="dot3" class="pin-dot"></div>
+                    <div id="dot4" class="pin-dot"></div>
+                </div>
+                <div class="keypad">
+                    <button class="key-btn" data-key="1">1</button>
+                    <button class="key-btn" data-key="2">2</button>
+                    <button class="key-btn" data-key="3">3</button>
+                    <button class="key-btn" data-key="4">4</button>
+                    <button class="key-btn" data-key="5">5</button>
+                    <button class="key-btn" data-key="6">6</button>
+                    <button class="key-btn" data-key="7">7</button>
+                    <button class="key-btn" data-key="8">8</button>
+                    <button class="key-btn" data-key="9">9</button>
+                    <button id="reset-pin" class="key-btn reset-btn">Reset</button>
+                    <button class="key-btn" data-key="0">0</button>
+                    <button id="delete-key" class="key-btn delete-btn">⌫</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <h2>FinanceTracker</h2>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar">AJ</div>
+                <div class="user-info">
+                    <h4>Aditya J P</h4>
+                    <p>aditya.jp@example.com</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-section="dashboard">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Dashboard</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="transactions">
+                            <span class="nav-icon">💳</span>
+                            <span class="nav-text">Transactions</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="liabilities">
+                            <span class="nav-icon">💰</span>
+                            <span class="nav-text">Liabilities</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="investments">
+                            <span class="nav-icon">📈</span>
+                            <span class="nav-text">Investments</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="accounts">
+                            <span class="nav-icon">🏦</span>
+                            <span class="nav-text">Bank Accounts</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="analytics">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">Analytics</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-section="profile">
+                            <span class="nav-icon">👤</span>
+                            <span class="nav-text">Profile</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn btn--secondary btn--full-width">
+                    🚪 Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-left">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">☰</button>
+                    <h1 id="page-title" class="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button id="quick-add-btn" class="btn btn--primary btn--sm">+ Quick Add</button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="content-section active">
+                    <div class="dashboard-grid">
+                        <div class="card net-worth-card">
+                            <div class="card__body">
+                                <h3>Net Worth</h3>
+                                <div id="net-worth-value" class="metric-value">₹0</div>
+                                <div id="net-worth-change" class="metric-change">+₹0</div>
+                            </div>
+                        </div>
+                        <div class="card assets-card">
+                            <div class="card__body">
+                                <h3>Total Assets</h3>
+                                <div id="total-assets" class="metric-value">₹0</div>
+                            </div>
+                        </div>
+                        <div class="card liabilities-card">
+                            <div class="card__body">
+                                <h3>Total Liabilities</h3>
+                                <div id="total-liabilities" class="metric-value">₹0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-widgets">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Recent Transactions</h3>
+                                <br>
+                                <div id="recent-transactions-list"></div>
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="app.modals.showTransactionModal()">
+                                <span class="action-icon">💳</span>
+                                <span class="action-text">Add Transaction</span>
+                            </button>
+                            <button class="action-btn" onclick="app.modals.showLiabilityModal()">
+                                <span class="action-icon">💰</span>
+                                <span class="action-text">Add Liability</span>
+                            </button>
+                            <button class="action-btn" onclick="app.modals.showInvestmentModal()">
+                                <span class="action-icon">📈</span>
+                                <span class="action-text">Add Investment</span>
+                            </button>
+                            <button class="action-btn" onclick="app.modals.showAccountModal()">
+                                <span class="action-icon">🏦</span>
+                                <span class="action-text">Add Account</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transactions Section -->
+                <section id="transactions-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Transaction Management</h2>
+                        <button id="add-transaction-btn" class="btn btn--primary">+ Add Transaction</button>
+                    </div>
+
+                    <div class="filters-container">
+                        <div class="form-group">
+                            <label class="form-label">Category</label>
+                            <select id="category-filter" class="form-control">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Account</label>
+                            <select id="account-filter" class="form-control">
+                                <option value="">All Accounts</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Search</label>
+                            <input type="text" id="search-filter" class="form-control"
+                                placeholder="Search transactions...">
+                        </div>
+                    </div>
+
+                    <div class="transactions-container">
+                        <div id="transactions-list" class="transactions-list"></div>
+                    </div>
+                </section>
+
+                <!-- Liabilities Section -->
+                <section id="liabilities-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Liabilities Management</h2>
+                        <button id="add-liability-btn" class="btn btn--primary">+ Add Liability</button>
+                    </div>
+
+                    <div class="filters-container">
+                        <div class="form-group">
+                            <label for="status-filter" class="form-label">Status</label>
+                            <select id="status-filter" class="form-control">
+                                <option value="">All Statuses</option>
+                                <option value="open">Open</option>
+                                <option value="closed">Closed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="search-liability" class="form-label">Search</label>
+                            <input type="text" id="search-liability" class="form-control"
+                                placeholder="Search liabilities...">
+                        </div>
+                    </div>
+
+                    <div class="liabilities-container">
+                        <div id="liabilities-list" class="liabilities-list"></div>
+                    </div>
+                </section>
+
+
+                <!-- Investments Section -->
+                <section id="investments-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Investment Portfolio</h2>
+                        <button id="add-investment-btn" class="btn btn--primary">+ Add Investment</button>
+                    </div>
+
+                    <div class="investment-tabs">
+                        <button class="tab-btn active" data-tab="stocks">Stocks</button>
+                        <button class="tab-btn" data-tab="gold">Gold</button>
+                        <button class="tab-btn" data-tab="silver">Silver</button>
+                        <button class="tab-btn" data-tab="mutualFunds">Mutual Funds</button>
+                    </div>
+
+                    <div class="investment-content">
+                        <div id="stocks-panel" class="tab-panel active">
+                            <div id="stocks-list"></div>
+                        </div>
+                        <div id="gold-panel" class="tab-panel">
+                            <div id="gold-list"></div>
+                        </div>
+                        <div id="silver-panel" class="tab-panel">
+                            <div id="silver-list"></div>
+                        </div>
+                        <div id="mutualFunds-panel" class="tab-panel">
+                            <div id="mutual-funds-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Accounts Section -->
+                <section id="accounts-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Bank Accounts</h2>
+                        <button id="add-account-btn" class="btn btn--primary">+ Add Account</button>
+                    </div>
+                    <div id="accounts-grid" class="accounts-grid"></div>
+                </section>
+
+                <!-- Analytics Section -->
+                <section id="analytics-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Analytics & Reports</h2>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="card chart-card">
+                            <div class="card__body">
+                                <h3>12-Month Net Worth Trend</h3>
+                                <canvas id="net-worth-chart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="card__body">
+                                <h3>Expense Categories</h3>
+                                <canvas id="expense-chart" width="400" height="200"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section id="profile-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Profile & Settings</h2>
+                    </div>
+                    <div class="profile-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>User Information</h3>
+                                <div class="profile-info">
+                                    <p><strong>Name:</strong> Aditya J P</p>
+                                    <p><strong>Email:</strong> aditya.jp@example.com</p>
+                                    <p><strong>Phone:</strong> +91 9876543210</p>
+                                    <p><strong>Last Login:</strong> <span id="last-login-time">Never</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Security Settings</h3>
+                                <button id="change-pin-btn" class="btn btn--secondary btn--full-width">Change
+                                    PIN</button>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Data Management</h3>
+                                <button id="export-data-btn" class="btn btn--outline btn--full-width">Export
+                                    Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Transaction Modal -->
+    <div id="transaction-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="transaction-modal-title">Add Transaction</h3>
+                <button id="close-transaction-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="transaction-form">
+                    <div class="form-group">
+                        <label class="form-label">Type</label>
+                        <select id="transaction-type" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <input type="text" id="transaction-description" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Amount</label>
+                        <input type="number" id="transaction-amount" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select id="transaction-category" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account</label>
+                        <select id="transaction-account" class="form-control" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date</label>
+                        <input type="date" id="transaction-date" class="form-control" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-transaction" class="btn btn--secondary">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save Transaction</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investment-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="investment-modal-title">Add Investment</h3>
+                <button id="close-investment-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="investment-form">
+                    <div class="form-group">
+                        <label class="form-label">Investment Type</label>
+                        <select id="investment-type" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="stocks">Stocks</option>
+                            <option value="gold">Gold</option>
+                            <option value="silver">Silver</option>
+                            <option value="mutualFunds">Mutual Funds</option>
+                        </select>
+                    </div>
+
+                    <!-- Stock Fields -->
+                    <div id="stocks-fields" class="investment-fields hidden">
+                        <div class="form-group">
+                            <label class="form-label">Stock Symbol</label>
+                            <input type="text" id="stock-symbol" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" id="stock-name" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Shares</label>
+                            <input type="number" id="stock-shares" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Average Price</label>
+                            <input type="number" id="stock-price" class="form-control" step="0.01">
+                        </div>
+                    </div>
+
+                    <!-- Gold Fields -->
+                    <div id="gold-fields" class="investment-fields hidden">
+                        <div class="form-group">
+                            <label class="form-label">Gold Type</label>
+                            <input type="text" id="gold-type" class="form-control"
+                                placeholder="Physical Gold, Gold ETF, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" id="gold-quantity" class="form-control" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price per unit</label>
+                            <input type="number" id="gold-price" class="form-control" step="0.01">
+                        </div>
+                    </div>
+
+                    <!-- Silver Fields -->
+                    <div id="silver-fields" class="investment-fields hidden">
+                        <div class="form-group">
+                            <label class="form-label">Silver Type</label>
+                            <input type="text" id="silver-type" class="form-control"
+                                placeholder="Physical Silver, Silver ETF, etc.">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" id="silver-quantity" class="form-control" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price per unit</label>
+                            <input type="number" id="silver-price" class="form-control" step="0.01">
+                        </div>
+                    </div>
+
+                    <!-- Mutual Fund Fields -->
+                    <div id="mf-fields" class="investment-fields hidden">
+                        <div class="form-group">
+                            <label class="form-label">Fund Name</label>
+                            <input type="text" id="mf-name" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Units</label>
+                            <input type="number" id="mf-units" class="form-control" step="0.01">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">NAV</label>
+                            <input type="number" id="mf-nav" class="form-control" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-investment" class="btn btn--secondary">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save Investment</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="account-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="account-modal-title">Add Account</h3>
+                <button id="close-account-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="account-form">
+                    <div class="form-group">
+                        <label class="form-label">Account Name</label>
+                        <input type="text" id="account-name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Number</label>
+                        <input type="text" id="account-number" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Account Type</label>
+                        <select id="account-type-select" class="form-control" required>
+                            <option value="">Select Type</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Current">Current</option>
+                            <option value="Salary">Salary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Current Balance</label>
+                        <input type="number" id="account-balance" class="form-control" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Branch</label>
+                        <input type="text" id="account-branch" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">IFSC Code</label>
+                        <input type="text" id="account-ifsc" class="form-control" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-account" class="btn btn--secondary">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change PIN Modal -->
+    <div id="change-pin-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change PIN</h3>
+                <button id="close-pin-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="change-pin-form">
+                    <div class="form-group">
+                        <label class="form-label">Current PIN</label>
+                        <input type="password" id="current-pin" class="form-control" maxlength="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">New PIN</label>
+                        <input type="password" id="new-pin" class="form-control" maxlength="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm New PIN</label>
+                        <input type="password" id="confirm-pin" class="form-control" maxlength="4" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-pin-change" class="btn btn--secondary">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Change PIN</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Action</h3>
+                <button id="close-confirm-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure?</p>
+                <div class="modal-actions">
+                    <button id="cancel-confirm" class="btn btn--secondary">Cancel</button>
+                    <button id="confirm-action" class="btn btn--primary">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Liability Modal -->
+    <div id="liabilities-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="liability-modal-title">Add Liability</h3>
+                <button id="close-liabilities-modal" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="liabilities-form">
+                    <div class="form-group">
+                        <label for="liability-type" class="form-label">Loan Type</label>
+                        <input type="text" id="liability-type" class="form-control" placeholder="e.g. Home Loan"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liability-amount" class="form-label">Amount</label>
+                        <input type="number" id="liability-amount" class="form-control" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liability-taken-date" class="form-label">Taken Date</label>
+                        <input type="date" id="liability-taken-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liability-lender" class="form-label">Lender</label>
+                        <input type="text" id="liability-lender" class="form-control" placeholder="To whom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="liability-status" class="form-label">Status</label>
+                        <select id="liability-status" class="form-control" required>
+                            <option value="open">Open</option>
+                            <option value="closed">Closed</option>
+                        </select>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancel-liability" class="btn btn--secondary">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save Liability</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

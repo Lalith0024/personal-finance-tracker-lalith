@@ -1,0 +1,66 @@
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-24);
+}
+
+.account-card {
+    background: var(--color-bg-5);
+    position: relative;
+}
+
+.account-card:nth-child(1) {
+    background: var(--color-bg-1);
+}
+
+.account-card:nth-child(2) {
+    background: var(--color-bg-3);
+}
+
+.account-card:nth-child(3) {
+    background: var(--color-bg-6);
+}
+
+.account-card:nth-child(4) {
+    background: var(--color-bg-7);
+}
+
+.account-card:nth-child(5) {
+    background: var(--color-bg-8);
+}
+
+.account-info {
+    margin-bottom: var(--space-16);
+}
+
+.account-info h3 {
+    margin: 0;
+    color: var(--color-text);
+}
+
+.account-info p {
+    margin: var(--space-4) 0 0 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.account-balance {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-16);
+}
+
+.account-details p {
+    margin: var(--space-4) 0;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+}
+
+.account-actions {
+    position: absolute;
+    top: var(--space-16);
+    right: var(--space-16);
+    display: flex;
+    gap: var(--space-8);
+}
